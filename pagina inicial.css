@@ -1,0 +1,155 @@
+body{
+    background-image: url(https://img.freepik.com/fotos-premium/interior-moderno-de-ginasio-com-iluminacao-neon-vermelha-e-varios-equipamentos-de-fitness-incluindo-barras-suportes-de-peso-halteres-e-bancos-para-treinamento-de-forca_124507-307933.jpg?semt=ais_hybrid&w=740&q=80);
+    background-repeat: no-repeat;
+    background-size: 100%;
+}
+h1{
+    color: rgb(235, 0, 90);
+    text-align: center;
+    padding: 20px;
+    font-size: 67px;
+    font-family: 'Anton', sans-serif;
+}
+
+h1{
+    animation-name: brilho;
+    animation-duration: 1s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate-reverse;
+}
+
+
+@keyframes brilho{
+    from{
+text-shadow: 0px 0px 0px;
+transition: 1s;
+    }
+    to{
+        text-shadow:
+        0px 0px 5px purple,
+        0px 0px 10px  red,
+        0px 0px 20px  rosybrown,
+        0px 0px 40px  red,
+        0px 0px 80px  rosybrown;
+        transition: 1s
+    }
+}
+
+@keyframes brilho-sombra{
+    from{
+box-shadow: 0px 0px 0px;
+transition: 1s;
+    }
+    to{
+        box-shadow:
+        0px 0px 5px purple,
+        0px 0px 10px  red,
+        0px 0px 20px  rosybrown,
+        0px 0px 40px  red,
+        0px 0px 80px  rosybrown;
+        transition: 1s
+    }
+}
+
+#interface{
+    animation-name: brilho-sombra;
+    animation-duration: 1.3s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate-reverse;
+}
+
+#interface{
+    background-color: black;
+    border-radius: 10px;
+    text-align: center;
+    width: 250px;
+    margin: 20px auto;
+    padding: 20px;
+    position: relative;
+    top: 100px;
+}
+
+#email{
+    color: rgb(0, 0, 0);
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 2px 2px 5px rgb(0, 0, 0);
+    padding: 15px;
+    margin: 20px;
+    border: 1px solid;
+    transition: 1s;
+}
+
+#numero{
+    color: rgb(0, 0, 0);
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 2px 2px 5px rgb(0, 0, 0);
+    padding: 15px;
+    margin: 20px;
+    border: 1px solid;
+    transition: 1s;
+    position: relative;
+}
+#google{
+    color: rgb(0, 0, 0);
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 2px 2px 5px rgb(0, 0, 0);
+    padding: 15px;
+    margin: 20px;
+    border: 1px solid;
+    transition: 1s;
+}
+
+#Registre-se{
+    color: rgb(255, 255, 255);
+    position: absolute;
+    bottom: 9px;
+    left: 9px;
+    margin: 0;
+    text-decoration: none;
+    animation-name: brilho;
+    animation-duration: 1.3s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate-reverse;
+}
+
+#numero:active{
+    background-color: black;
+    color: #aaaaaa;
+}
+
+#numero:hover{
+    color: rgb(124, 27, 27);
+    font-size: 18px;
+    border-color: rgb(124, 27, 27);
+    right: 5px;
+    position: relative;
+    transition: 0.2s;
+}
+#email:active{
+    background-color: black;
+    color: #aaaaaa;
+}
+
+#email:hover{
+    color: rgb(124, 27, 27);
+    font-size: 18px;
+    right: 9px;
+    border-color: rgb(124, 27, 27);
+    transition: 0.2s;
+}
+
+#google:active{
+    background-color: black;
+    color: #aaaaaa;
+}
+
+#google:hover{
+    color: rgb(124, 27, 27);
+    font-size: 18px;
+    right: 9px;
+    border-color: rgb(124, 27, 27);
+    transition: 0.2s;
+}

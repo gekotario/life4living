@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha de Treino Interativa</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background: #c9ffd0;
+  }
+  h1 {
+    text-align: center;
+  }
+  .cabecalho {
+    background: rgb(255, 255, 255);
+    padding: 15px;
+    border: 1px solid #000000;
+    margin-bottom: 20px;
+  }
+  .cabecalho label {
+    font-weight: bold;
+    margin-right: 10px;
+  }
+  .cabecalho input, .cabecalho textarea {
+    border: 1px solid #aaa;
+    padding: 5px;
+    border-radius: 3px;
+    font-size: 14px;
+    width: 250px;
+    margin-right: 15px;
+  }
+  .cabecalho textarea {
+    width: 400px;
+    height: 60px;
+    vertical-align: top;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+    background: rgb(255, 255, 255);
+  }
+  th, td {
+    border: 1px solid #666666;
+    padding: 6px;
+    text-align: left;
+    font-size: 14px;
+  }
+  th {
+    background: #e0e0e0;
+  }
+  td input {
+    width: 100%;
+    border: none;
+    padding: 4px;
+    font-size: 14px;
+  }
+  .group-title {
+    background: #75c286;
+    font-weight: bold;
+    text-align: center;
+  }
+  button {
+    margin: 5px;
+    padding: 10px 15px;
+    border: none;
+    background: #007bff;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  button:hover {
+    background: #000000;
+  }
+  .actions {
+    text-align: center;
+  }
+
+  h1{
+    color: white;
+    -webkit-text-stroke:#000000 1.1px;
+  }
+  @media print {
+    button, .actions {
+      display: none;
+    }
+    body {
+      background: white;
+    }
+  }
+
+ 
+</style>
+</head>
+<body>
+
+<h1>Ficha de Treino Interativa</h1>
+
+<div class="cabecalho">
+  <label>Aluno:</label>
+  <input type="text" id="aluno">
+  <label>Data de Início:</label>
+  <input type="date" id="dataInicio"><br><br>
+  <label>Objetivo:</label>
+  <textarea id="objetivo" placeholder="Ex: Ganho de massa, definição, resistência..."></textarea>
+</div>
+
+<table id="ficha">
+  <thead>
+    <tr>
+      <th>Grupo</th>
+      <th>Exercício</th>
+      <th>Séries</th>
+      <th>Repetições</th>
+      <th>Carga</th>
+      <th>Observações</th>
+    </tr>
+  </thead>
+  <tbody id="tbody">
+    <!-- Gerado via JavaScript -->
+  </tbody>
+</table>
+
+<div class="actions">
+  <button onclick="salvarFicha()">💾 Salvar</button>
+  <button onclick="limparFicha()">🧹 Limpar</button>
+  <button onclick="window.print()">🖨️ Imprimir</button>
+</div>
+
+<script>
+  const grupos = {
+    "Peito": ["Supino Reto", "Supino Inclinado", "Supino Declinado", "Crucifixo", "Voador", "Cross Over"],
+    "Costas": ["Puxador", "Remada Baixa", "Remada Cavalinho", "Remada Unilateral", "Fly Invertido", "Crucifixo Invertido", "Pullover", "Barra Fixa", "Remada Curvada", "Polia Alta"],
+    "Pernas": ["Agachamento", "Extensora", "Flexora", "Adutora", "Abdutora", "Panturrilha", "Levantamento Terra", "Leg Press"],
+    "Glúteo": ["Quatro Apoios", "Polia"],
+    "Ombro": ["Desenv. Máquina", "Desenv. Barra", "Desenv. Halteres", "Elevação Lateral", "Elevação Frontal", "Remada Alta", "Encolhimento"],
+    "Bíceps": ["Rosca Direta", "Rosca Alternada", "Rosca Invertida", "Rosca Concentrada", "Rosca Martelo", "Rosca Scott", "Rosca Cross Over"],
+    "Tríceps": ["Tríceps Polia", "Tríceps Corda", "Tríceps Testa", "Tríceps Francês", "Tríceps Supinado", "Tríceps Paralela", "Tríceps Rosca", "Tríceps Banco", "Kick Back"]
+  };
+
+  const tbody = document.getElementById("tbody");
+
+  function gerarTabela() {
+    for (let grupo in grupos) {
+      const rowGroup = document.createElement("tr");
+      const cell = document.createElement("td");
+      cell.colSpan = 6;
+      cell.className = "group-title";
+      cell.textContent = grupo;
+      rowGroup.appendChild(cell);
+      tbody.appendChild(rowGroup);
+
+      grupos[grupo].forEach(exercicio => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${grupo}</td>
+          <td>${exercicio}</td>
+          <td><input type="text" id="${grupo}-${exercicio}-serie"></td>
+          <td><input type="text" id="${grupo}-${exercicio}-rep"></td>
+          <td><input type="text" id="${grupo}-${exercicio}-carga"></td>
+          <td><input type="text" id="${grupo}-${exercicio}-obs"></td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+  }
+
+  function salvarFicha() {
+    const inputs = document.querySelectorAll("input");
+    const dados = {};
+    inputs.forEach(inp => {
+      dados[inp.id] = inp.value;
+    });
+    localStorage.setItem("fichaTreino", JSON.stringify(dados));
+    alert("Ficha salva com sucesso!");
+  }
+
+  function carregarFicha() {
+    const dados = JSON.parse(localStorage.getItem("fichaTreino"));
+    if (dados) {
+      for (let id in dados) {
+        const inp = document.getElementById(id);
+        if (inp) inp.value = dados[id];
+      }
+    }
+  }
+
+  function limparFicha() {
+    if (confirm("Tem certeza que deseja limpar toda a ficha?")) {
+      localStorage.removeItem("fichaTreino");
+      document.querySelectorAll("input").forEach(inp => inp.value = "");
+    }
+  }
+
+  gerarTabela();
+  carregarFicha();
+</script>
+
+</body>
+</html>

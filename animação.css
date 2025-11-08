@@ -1,0 +1,89 @@
+/* ====== ESTILO GERAL ====== */
+.dropsown {
+    position: relative;
+}
+.menu {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 22px;
+  }
+  
+  .menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 25px;
+  }
+  
+  .menu li {
+    position: relative; /* necessário pro submenu posicionar corretamente */
+  }
+  
+  /* ====== BOTÕES PRINCIPAIS ====== */
+  .menu a {
+    text-decoration: none;
+    color: whitesmoke;
+    padding: 10px 20px;
+    border: 6px double rgb(0, 235, 180);
+    border-radius: 20px;
+    transition: 0.3s;
+    display: block;
+    font-weight: 600;
+  }
+  
+  .menu a:hover {
+    background: #00ffaa;
+    border-radius: 20px;
+    border: 8px black double;
+    color: #000;
+    box-shadow: 0 0 10px white, 0 0 20px #00ff66;
+  }
+  
+  /* ====== SUBMENU ====== */
+  .submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: rgba(0, 0, 0, 0.9);
+    border: 2px solid rgb(0, 235, 180);
+    border-radius: 15px;
+    padding: 10px 0;
+    min-width: 180px;
+    z-index: 10;
+  
+    /* animação */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: 0.3s ease;
+  }
+  
+  /* Quando passa o mouse no item "Home", o submenu aparece */
+  .dropdown:hover .submenu {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  
+  /* Estilo dos links do submenu */
+  .submenu a {
+    margin-left:10px;
+    border: none;
+    border-radius: 0;
+    color: whitesmoke;
+    padding: 10px 20px;
+    background: transparent;
+  }
+  
+  .submenu a:hover {
+    background: #00ffaa;
+    color: #000;
+    border: transparent;
+    box-shadow: 0 0 10px #00ff66;
+  }
+  
